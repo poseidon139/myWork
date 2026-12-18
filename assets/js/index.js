@@ -10,11 +10,22 @@ $(document).ready(function(){
 			// Only prevent default and smooth scroll if target element exists
 			if ($target.length) {
 				event.preventDefault();
+				var navHeight = $('.navbar').outerHeight() || 70;
 				$('html, body').animate({
-					scrollTop: $target.offset().top - 20
+					scrollTop: Math.max(0, $target.offset().top - navHeight - 8)
 				}, 600, function(){
-					window.location.hash = hash;
+					if (history.pushState) {
+						history.pushState(null, null, hash);
+					} else {
+						window.location.hash = hash;
+					}
 				});
+
+				// Auto-collapse mobile navigation drawer after clicking a link
+				var $navCollapse = $('#navbarSupportedContent');
+				if ($navCollapse.hasClass('show') && typeof $navCollapse.collapse === 'function') {
+					$navCollapse.collapse('hide');
+				}
 			}
 		}
 	});
